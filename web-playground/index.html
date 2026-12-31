@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MC1271 Studio Web Playground — local browser code editor and sandboxed compatible interpreter."><title>MC1271 Studio | Web Playground</title><style>:root{color-scheme:dark;--bg:#08111d;--panel:#0d1b2b;--line:#263851;--muted:#91a3ba;--ink:#e9f3ff;--mint:#70edcd;--blue:#78a9ff;--amber:#ffd285;--bad:#ff9d9d}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 15% 0,#12314b,transparent 45%),var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{border:1px solid var(--line);border-radius:9px;background:#17283b;padding:9px 13px;cursor:pointer}button:hover,select:hover{background:#223b51;border-color:#4e7397}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button:disabled{opacity:.45;cursor:default}.primary{background:var(--mint);color:#06231d;font-weight:700;border:0}.primary:hover{background:#a3ffe8}.danger{color:#f8b8b8}.muted{color:var(--muted)}a{color:#9beadc}header{padding:28px 30px 17px;max-width:1440px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.brand{display:flex;align-items:center;gap:15px}.mark{display:grid;place-items:center;width:54px;height:54px;background:linear-gradient(145deg,#70edcd,#517ffa);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);color:#071726;font-weight:900;font-size:22px}.brand h1{font-size:clamp(20px,3vw,30px);line-height:1.1;margin:0 0 5px;letter-spacing:-.8px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:750;color:var(--mint)}.badge{font-size:11px;border:1px solid #617b9a;border-radius:20px;padding:5px 10px;color:#bfd8ed}.hero{max-width:1440px;margin:0 auto;padding:0 30px 18px;display:flex;gap:13px;align-items:center;flex-wrap:wrap;color:#b4c4d8}.hero strong{color:var(--ink)}.toolbar{max-width:1440px;margin:0 auto 14px;padding:0 30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar select{max-width:100%;flex:1;min-width:160px}.toolbar .spacer{flex:1}.workspace{max-width:1440px;padding:0 30px;margin:auto;display:grid;grid-template-columns:minmax(340px,1.12fr) minmax(330px,1fr);gap:13px;min-height:600px}.panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(155deg,#101e2d,#0a1523);overflow:hidden;min-width:0;box-shadow:0 20px 35px #0003}.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.panelhead strong{letter-spacing:.3px}.dot{display:inline-block;background:var(--mint);width:8px;height:8px;border-radius:50%;margin-right:6px}.editorframe{height:535px;display:grid;grid-template-columns:45px 1fr;position:relative;background:#091522}.gutter{margin:0;padding:15px 9px 15px 0;background:#0b1826;color:#58738b;overflow:hidden;text-align:right;white-space:pre;font:14px/23px Consolas,"Courier New",monospace;border-right:1px solid #162638;user-select:none}.editor{resize:none;border:0;outline:none!important;display:block;width:100%;height:100%;background:transparent;color:#c7f5f3;font:14px/23px Consolas,"Courier New",monospace;padding:15px 13px;white-space:pre;overflow:auto;tab-size:4;caret-color:white;spellcheck:false}.statusbar{padding:9px 14px;color:var(--muted);font-size:12px;border-top:1px solid #192b40;display:flex;justify-content:space-between;gap:8px}.outtabs{display:flex;gap:6px;flex-wrap:wrap}.outtabs button{border:0;border-radius:7px;padding:7px 11px;color:#a5bad2;background:transparent}.outtabs button[aria-selected=true]{color:#081b1c;background:var(--mint);font-weight:700}.outbox{padding:14px;min-height:235px}.console{margin:0;background:#08131e;border:1px solid #182e41;border-radius:8px;min-height:205px;max-height:310px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font:13px/1.65 Consolas,monospace;color:#dafaf2}.console.error{color:var(--bad)}.tabcontent[hidden]{display:none}.status{font-size:12px;color:var(--mint);min-height:21px;margin:7px 0}.canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#071427;border:1px solid #243b57;border-radius:8px;touch-action:none}.visualhint{margin:8px 1px 4px;font-size:12px;color:var(--muted)}.controlpad{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:7px}.controlpad button{padding:7px 12px;min-width:48px;touch-action:none;user-select:none}.uiPreview{background:#081522;border:1px solid #283d55;border-radius:10px;padding:16px;overflow:auto;min-height:160px}.uiPreview h2{font-size:17px;margin:0 0 10px}.uiPreview p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 12px}.uiPreview button{margin:5px 0;max-width:100%;overflow-wrap:anywhere}.info{max-width:1440px;padding:22px 30px 30px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:13px}.info details{border:1px solid var(--line);background:#0d1b2b;border-radius:11px;padding:12px 15px;overflow-wrap:anywhere}.info summary{color:#d7eaff;cursor:pointer;font-weight:650}.info p,.info li{color:#a7bacd;font-size:13px}.footer{max-width:1440px;margin:auto;padding:0 30px 20px;color:var(--muted);font-size:12px}dialog{border:1px solid #46617d;border-radius:14px;background:#122337;color:var(--ink);width:min(600px,94vw);padding:20px;box-shadow:0 22px 75px #000a}dialog::backdrop{background:#030916bb}dialog h2{margin:0 0 10px;font-size:20px}dialog textarea{width:100%;height:100px;background:#071826;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical;font:12px Consolas,monospace}dialog .row{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}.toast{min-width:120px;font-size:12px;color:var(--amber)}@media(max-width:780px){header{padding:20px 16px 14px;align-items:center}.mark{width:42px;height:42px}.eyebrow{font-size:9px}.hero,.toolbar,.workspace,.info,.footer{padding-left:16px;padding-right:16px}.workspace{grid-template-columns:1fr;min-height:0}.editorframe{height:405px}.info{grid-template-columns:1fr}.toolbar button{padding:8px 10px}.toolbar .spacer{display:none}.outbox{min-height:180px}.console{min-height:160px}.badge{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="brand"><div class="mark" aria-hidden="true">M</div><div><div class="eyebrow">MC1271 STUDIO / LANGUAGE LAB</div><h1>Web Playground</h1><span class="muted">在线编程平台 · 浏览器兼容子集</span></div></div><div><span class="badge">0.8.0 WEB PREVIEW 1</span><button id="lang" type="button" aria-label="Change language">EN / 中</button></div></header>
+<section class="hero"><span class="dot" aria-hidden="true"></span><strong data-cn="安全模式已开启" data-en="Safe Mode enabled">安全模式已开启</strong><span data-cn="程序在你的浏览器运行。不会上传源码，不会调用服务器 Shell。" data-en="Code runs in your browser. No source upload, no server shell.">程序在你的浏览器运行。不会上传源码，不会调用服务器 Shell。</span></section>
+<div class="toolbar" role="toolbar" aria-label="Editor actions">
+<button id="run" class="primary" type="button" data-cn="▶ 运行" data-en="▶ Run">▶ 运行</button><button id="check" type="button" data-cn="检查" data-en="Check">检查</button><button id="stop" type="button" class="danger" disabled data-cn="停止" data-en="Stop">停止</button>
+<select id="examples" aria-label="Choose example"><option value="" data-cn="选择示例…" data-en="Choose example…">选择示例…</option></select><button id="loadExample" type="button" data-cn="加载示例" data-en="Load example">加载示例</button><div class="spacer"></div>
+<button id="import" type="button" data-cn="导入" data-en="Import">导入</button><input id="file" type="file" accept=".mc1271,.txt,text/plain" hidden><button id="export" type="button" data-cn="导出" data-en="Export">导出</button><button id="share" type="button" data-cn="分享链接" data-en="Share link">分享链接</button>
+</div>
+<main class="workspace">
+<section class="panel" aria-label="Code editor"><div class="panelhead"><strong>main.mc1271</strong><span class="muted" data-cn="MC1271 · 单文件编辑器" data-en="MC1271 · single-file editor">MC1271 · 单文件编辑器</span></div><div class="editorframe"><pre id="gutter" class="gutter" aria-hidden="true">1</pre><textarea id="code" class="editor" aria-label="MC1271 source code" maxlength="49152" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea></div><div class="statusbar"><span id="position">Ln 1, Col 1</span><span id="size">0 / 49152</span><span class="muted">Ctrl/⌘ + Enter</span></div></section>
+<section class="panel" aria-label="Execution results"><div class="panelhead"><div class="outtabs" role="tablist" aria-label="Result type"><button id="tabConsole" type="button" role="tab" aria-selected="true" aria-controls="consolePanel" data-cn="输出" data-en="Output">输出</button><button id="tabVisual" type="button" role="tab" aria-selected="false" aria-controls="visualPanel" data-cn="3D 预览" data-en="3D Preview">3D 预览</button><button id="tabUI" type="button" role="tab" aria-selected="false" aria-controls="uiPanel" data-cn="界面" data-en="UI">界面</button></div><span id="status" class="status" role="status" aria-live="polite">Ready</span></div>
+<div class="outbox"><section id="consolePanel" class="tabcontent" role="tabpanel" aria-labelledby="tabConsole"><pre id="console" class="console" tabindex="0" aria-label="Execution output">Ready. Choose Run.</pre><p class="visualhint" id="metrics">Worker / no network / 250,000 steps</p></section>
+<section id="visualPanel" class="tabcontent" role="tabpanel" aria-labelledby="tabVisual" hidden><canvas id="canvas" class="canvas" width="640" height="480" tabindex="0" aria-label="Interactive 3D scene or game"></canvas><div class="controlpad" id="gameControls" hidden><button data-key="w" type="button" aria-label="Forward">↑</button><button data-key="a" type="button" aria-label="Left">←</button><button data-key="s" type="button" aria-label="Backward">↓</button><button data-key="d" type="button" aria-label="Right">→</button><button id="resetGame" type="button" data-cn="重置" data-en="Reset">重置</button></div><p id="visualHint" class="visualhint">Drag to orbit.</p></section>
+<section id="uiPanel" class="tabcontent" role="tabpanel" aria-labelledby="tabUI" hidden><div id="uiPreview" class="uiPreview"><p data-cn="运行带有 ui 模块的程序，在此查看界面。" data-en="Run a script using the ui module to see its interface.">运行带有 ui 模块的程序，在此查看界面。</p></div></section></div></section></main>
+<section class="info"><details><summary data-cn="兼容范围与安全模式" data-en="Compatibility & Safe Mode">兼容范围与安全模式</summary><p data-cn="独立 Web AST 解释器，源自公开 0.8.0 语法。支持变量、函数、循环、条件、异常恢复、JSON、集合、计算、颜色、3D 和 UI 描述（浏览器数值精度与桌面 Decimal 不同）。不支持多文件导入、原生编译、外部运行时、网络与 Shell。执行在 Web Worker 内，最多 250,000 步、32 Ki 显示输出、2 秒宿主看门狗；可手动停止。" data-en="Independent Web AST interpreter based on public 0.8.0 grammar. Supports variables, functions, loops, conditionals, recovery, JSON, collections, calculation, colors, 3D and UI descriptions (browser numeric precision differs from desktop Decimal). No multi-file imports, native builds, external runtimes, network or shell. Runs in a Web Worker: 250,000 steps, 32 Ki output, two-second host watchdog, and manual stop.">独立 Web AST 解释器，源自公开 0.8.0 语法。支持变量、函数、循环、条件、异常恢复、JSON、集合、计算、颜色、3D 和 UI 描述（浏览器数值精度与桌面 Decimal 不同）。不支持多文件导入、原生编译、外部运行时、网络与 Shell。执行在 Web Worker 内，最多 250,000 步、32 Ki 显示输出、2 秒宿主看门狗；可手动停止。</p></details><details><summary data-cn="源码与分享链接" data-en="Source & share links">源码与分享链接</summary><p data-cn="导入、导出源码均在你的浏览器完成。分享链接将源代码编码在 URL # 片段中，不上传到服务器。但收到链接的人能够读到源码。不要分享密码、API 密钥或私人代码；链接导入不会自动运行。超过 6 KiB 实际 UTF-8 大小的源文件请直接导出。" data-en="Import and export happen on-device. Share links encode source in the URL fragment; the fragment is not uploaded to the server. Anyone who gets the link can read the source. Do not share passwords, API keys or private code. Imported links never auto-run. Export files above 6 KiB UTF-8 instead.">导入、导出源码均在你的浏览器完成。分享链接将源代码编码在 URL # 片段中，不上传到服务器。但收到链接的人能够读到源码。不要分享密码、API 密钥或私人代码；链接导入不会自动运行。超过 6 KiB 实际 UTF-8 大小的源文件请直接导出。</p></details></section>
+<footer class="footer">MC1271 Studio · <a href="https://github.com/mc1271-studio/MC1271-Language" target="_blank" rel="noopener noreferrer" data-cn="官方代码仓库与桌面版" data-en="Official source repository & desktop downloads">官方代码仓库与桌面版</a> · MIT-compatible implementation · Web Preview</footer>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><h2 id="shareTitle" data-cn="分享源码链接" data-en="Share source link">分享源码链接</h2><p data-cn="链接包含完整源码。仅在你愿意公开这些代码时使用。" data-en="The link contains the complete source. Share only code you intend to disclose.">链接包含完整源码。仅在你愿意公开这些代码时使用。</p><textarea id="shareUrl" readonly aria-label="Share URL"></textarea><div class="row"><button id="copyLink" type="button" data-cn="复制链接" data-en="Copy link">复制链接</button><button id="closeShare" type="button" data-cn="关闭" data-en="Close">关闭</button></div><p class="toast" id="shareStatus" aria-live="polite"></p></dialog>
+<script id="engine" type="text/plain">/* MC1271 Web Playground compatible interpreter, adapted from the public 0.8.0 grammar.
+ * Deliberately no eval, Function, WASM dynamic loading, host shell, fetch, filesystem or DOM access.
+ * Web subset uses finite IEEE-754 numbers rather than System.Decimal.
+ */
+"use strict";
+(function (root) {
+const LIMIT={source:49152,tokens:12000,steps:250000,output:32768,text:8192,chars:2000000,depth:48,expr:128,data:100000,triangles:4096};
+class MCError extends Error{
+ constructor(t,msg,code="MC2000"){super(msg);this.line=t?.line??1;this.column=t?.col??1;this.code=code;}
+ format(){return this.line+":"+this.column+": ["+this.code+"] "+this.message;}
+}
+const fail=(t,m,c)=>{throw new MCError(t,m,c)};
+function lex(src){
+ if(typeof src!=="string"||src.length>LIMIT.source)fail(null,"Source limit exceeded (48 Ki UTF-16 units).","MC1001");
+ src=src.replace(/^\uFEFF/,"");
+ const nl=src.indexOf("\n"), first=nl<0?src:src.slice(0,nl);
+ if(first.replace(/[\r \t]+$/,"")!=="mc1271")fail(null,"First line must be mc1271.","MC1001");
+ let i=nl<0?src.length:nl,line=1,col=7,out=[];
+ const step=()=>{const c=src[i++]; if(c==="\n"){line++;col=1}else col++;return c};
+ const tok=(k,v,l,c)=>{out.push({k,v,line:l,col:c});if(out.length>LIMIT.tokens)fail({line:l,col:c},"Token limit exceeded.","MC1001")};
+ while(i<src.length){
+  let c=src[i],l=line,a=col;
+  if(/[\r\n\t ]/.test(c)){step();continue}
+  if(src.startsWith("//",i)){while(i<src.length&&src[i]!=="\n")step();continue}
+  if(src.startsWith("/*",i)){step();step();let level=1;while(i<src.length&&level){
+   if(src.startsWith("/*",i)){step();step();if(++level>16)fail({line:l,col:a},"Comment nesting limit exceeded.","MC1001")}
+   else if(src.startsWith("*/",i)){step();step();level--}else step()
+  }if(level)fail({line:l,col:a},"Unclosed comment.","MC1001");continue}
+  if(c==='"'){
+   step();let v="",done=false;
+   while(i<src.length){let x=step();if(x==='"'){done=true;break}if(x==="\n"||x==="\r")fail({line:l,col:a},"Newline in string.","MC1001");
+    if(x==="\\"){const y=step();const esc={n:"\n",r:"\r",t:"\t",'"':'"', "\\":"\\"};if(!Object.hasOwn(esc,y))fail({line:l,col:a},"Unknown string escape.","MC1001");x=esc[y]}
+    v+=x;if(v.length>LIMIT.text)fail({line:l,col:a},"Text literal limit exceeded.","MC1001")
+   }if(!done)fail({line:l,col:a},"Unclosed string.","MC1001");tok("str",v,l,a);continue;
+  }
+  if(/[A-Za-z_]/.test(c)){let v=step();while(i<src.length&&/[A-Za-z0-9_]/.test(src[i]))v+=step();if(v.length>256)fail({line:l,col:a},"Name too long.","MC1001");tok("id",v,l,a);continue}
+  if(/[0-9]/.test(c)){let v=step();while(i<src.length&&/[0-9]/.test(src[i]))v+=step();if(src[i]==="."&&/[0-9]/.test(src[i+1]??"")){v+=step();while(i<src.length&&/[0-9]/.test(src[i]))v+=step()}
+   const n=Number(v);if(!Number.isFinite(n)||Math.abs(n)>Number.MAX_SAFE_INTEGER)fail({line:l,col:a},"Number outside web precision limit.","MC1001");tok("num",n,l,a);continue}
+  const pair=src.slice(i,i+2);if(["==","!=","<=",">=","+=","-=","*=","/=","%=","&&","||","++","--"].includes(pair)){step();step();tok(pair,pair,l,a);continue}
+  if("(){}[];,=+-*/%!<>.?:".includes(c)){step();tok(c,c,l,a);continue}
+  fail({line:l,col:a},"Unexpected character '"+c+"'.","MC1001");
+ }
+ tok("eof","",line,col);return out;
+}
+const RESERVED=new Set("import as let const fn if else while do for repeat break continue return true false null mc1271 try catch raise assert unless".split(" "));
+const MODULES=new Set("io math text time scene test logic uri ui json collections net shell game color calc".split(" "));
+const ARITIES=Object.freeze(Object.fromEntries(
+ ("io.print:1 game.spawn:3 game.goal:3 game.speed:1 game.bounds:1 game.wall:6 net.get:1 net.post:2 net.status:1 net.head:1 net.content_type:1 shell.run:2 shell.status:2 math.sqrt:1 math.pow:2 math.sin:1 math.cos:1 math.tan:1 math.atan2:2 math.log:1 math.exp:1 math.pi:0 math.e:0 math.lerp:3 math.trunc:1 math.abs:1 math.min:2 math.max:2 math.round:1 math.clamp:3 math.floor:1 math.ceil:1 math.sign:1 text.starts_with:2 text.ends_with:2 text.index_of:2 text.slice:3 text.to_number:1 text.is_empty:1 text.length:1 text.upper:1 text.lower:1 text.contains:2 text.trim:1 text.replace:3 time.steps:0 collections.list:0 collections.map:0 collections.kind:1 collections.count:1 collections.get:2 collections.set:3 collections.remove:2 collections.has:2 collections.append:2 json.parse:1 json.stringify:1 json.null_value:0 json.is_null:1 uri.is_https:1 uri.host:1 uri.path:1 uri.normalize:1 uri.escape:1 ui.title:1 ui.size:2 ui.text:1 ui.link:2 ui.clear:0 ui.text_color:2 logic.xor:2 test.eq:2 test.ok:1 scene.clear:0 scene.obj:1 scene.count:0 scene.triangle:9 scene.box:6 scene.color:1 scene.color_reset:0 color.rgb:3 color.rgba:4 color.red:1 color.green:1 color.blue:1 color.alpha:1 color.mix:3 color.css:1 color.luma:1 calc.degrees:1 calc.radians:1 calc.hypot:2 calc.distance3:6 calc.mod:2 calc.percent:2 calc.map:5 calc.factorial:1 calc.gcd:2 calc.lcm:2 calc.is_integer:1 calc.in_range:3").split(" ").map(s=>{const [k,v]=s.split(":");return[k,Number(v)]})
+));
+const prec={"||":1,"&&":2,"==":3,"!=":3,"<":4,"<=":4,">":4,">=":4,"+":5,"-":5,"*":6,"/":6,"%":6};
+const assignment=new Set(["=","+=","-=","*=","/=","%=","++","--"]);
+class Parser{
+ constructor(s){this.ts=lex(s);this.i=0;this.depth=0;this.nodes=0;this.loop=0;this.fn=false;this.imports=new Set;this.fns=new Map}
+ t(){return this.ts[this.i]??this.ts[this.ts.length-1]}
+ is(k){const t=this.t();return t.k===k||(t.k==="id"&&t.v===k)}
+ take(){return this.ts[this.i++]}
+ eat(k){return this.is(k)?this.take():null}
+ need(k){if(!this.is(k))fail(this.t(),"Expected '"+k+"'. Found "+String(this.t().v)+".","MC1002");return this.take()}
+ name(){const t=this.need("id");if(RESERVED.has(t.v))fail(t,"Reserved word cannot be a name.","MC1002");return t}
+ down(t,run){if(++this.depth>LIMIT.depth)fail(t,"Syntax nesting limit exceeded.","MC1002");try{return run()}finally{this.depth--}}
+ parse(){
+  while(this.eat("import")){
+   if(this.is("str"))fail(this.t(),"Relative imports require the desktop project runner; Web Playground is single-file.","MC1101");
+   const t=this.name();this.need(";");if(!MODULES.has(t.v))fail(t,"Unknown SDK module '"+t.v+"'.","MC1101");if(this.imports.has(t.v))fail(t,"Module already imported.","MC1002");this.imports.add(t.v);
+  }
+  const body=[];
+  while(!this.is("eof")){
+   if(this.is("import"))fail(this.t(),"Imports must precede code.","MC1002");
+   if(this.eat("fn")){let t=this.name(),params=[];this.need("(");if(!this.is(")"))do{let n=this.name();if(params.length>=16||params.includes(n.v))fail(n,"Too many or duplicate parameters.","MC1002");params.push(n.v)}while(this.eat(","));
+    this.need(")");this.fn=true;let b=this.block();this.fn=false;if(this.fns.size>=64||this.fns.has(t.v))fail(t,"Too many or duplicate functions.","MC1002");this.fns.set(t.v,{params,b})
+   }else body.push(this.statement())
+  }
+  const tree={body,imports:this.imports,fns:this.fns};
+  validate(tree);return tree;
+ }
+ block(){const t=this.need("{");return this.down(t,()=>{let b=[];while(!this.is("}")&&!this.is("eof"))b.push(this.statement());this.need("}");return b})}
+ loopBlock(){this.loop++;try{return this.block()}finally{this.loop--}}
+ decl(){let t=this.take(),n=this.name();this.need("=");return{k:t.v,t:n,n:n.v,e:this.expr()}}
+ assign(){let t=this.name(),op=this.take();if(!assignment.has(op.k))fail(op,"Expected assignment operator.","MC1002");
+  let e=op.k==="++"||op.k==="--"?{k:"lit",t:op,v:1}:this.expr();if(op.k!=="=")e={k:"bin",t:op,v:op.k[0],a:{k:"var",t,v:t.v},b:e};
+  return{k:"set",t,n:t.v,e};
+ }
+ statement(){
+  let t=this.t();
+  if(this.is("let")||this.is("const")){let d=this.decl();this.need(";");return d}
+  if(this.eat("break")||this.eat("continue")){if(!this.loop)fail(t,t.v+" only allowed in loop.","MC1002");this.need(";");return{k:t.v,t}}
+  if(this.eat("for")){this.need("(");let init=this.is(";")?null:this.is("let")||this.is("const")?this.decl():this.assign();this.need(";");let e=this.is(";")?null:this.expr();this.need(";");let step=this.is(")")?null:this.assign();this.need(")");return{k:"for",t,init,e,step,body:this.loopBlock()}}
+  if(this.eat("repeat")||this.eat("while")){this.need("(");let e=this.expr();this.need(")");return{k:t.v,t,e,body:this.loopBlock()}}
+  if(this.eat("do")){let body=this.loopBlock();this.need("while");this.need("(");let e=this.expr();this.need(")");this.need(";");return{k:"do",t,e,body}}
+  if(this.eat("return")){if(!this.fn)fail(t,"Return is only allowed in a function.","MC1002");let e=this.is(";")?{k:"lit",t,v:null}:this.expr();this.need(";");return{k:"return",t,e}}
+  if(this.eat("try")){let body=this.block();this.need("catch");this.need("(");let n=this.name();this.need(")");return{k:"try",t,n:n.v,body,alt:this.block()}}
+  if(this.eat("raise")){let e=this.expr();this.need(";");return{k:"raise",t,e}}
+  if(this.eat("assert")){this.need("(");let e=this.expr(),reason=this.eat(",")?this.expr():null;this.need(")");this.need(";");return{k:"assert",t,e,reason}}
+  if(this.eat("if")||this.eat("unless")){this.need("(");let e=this.expr();this.need(")");if(t.v==="unless")e={k:"un",t,v:"!",a:e};let body=this.block(),alt=null;if(this.eat("else"))alt=this.is("if")||this.is("unless")?this.down(t,()=>[this.statement()]):this.block();return{k:"if",t,e,body,alt}}
+  if(t.k==="id"&&assignment.has(this.ts[this.i+1]?.k)){let a=this.assign();this.need(";");return a}
+  let e=this.expr();this.need(";");return{k:"expr",t,e}
+ }
+ expr(){this.nodes=0;return this.pratt(1)}
+ pratt(min){let t=this.t();return this.down(t,()=>{
+  if(++this.nodes>LIMIT.expr)fail(t,"Expression size limit exceeded.","MC1002");let x;
+  if(this.eat("-")||this.eat("+")||this.eat("!"))x={k:"un",t,v:t.v,a:this.pratt(7)};
+  else if(this.eat("(")){x=this.pratt(1);this.need(")")}
+  else if(t.k==="num"||t.k==="str"){this.take();x={k:"lit",t,v:t.v}}
+  else if(this.eat("true")||this.eat("false")||this.eat("null"))x={k:"lit",t,v:t.v==="null"?null:t.v==="true"};
+  else if(this.eat("[")){let args=[];if(!this.is("]"))do{if(args.length>=64)fail(t,"Literal item limit exceeded.","MC1002");args.push(this.pratt(1))}while(this.eat(","));this.need("]");x={k:"list",t,args}}
+  else if(this.eat("{")){let args=[];if(!this.is("}"))do{if(args.length>=64)fail(t,"Literal item limit exceeded.","MC1002");let key=this.need("str");this.need(":");args.push([key.v,this.pratt(1)])}while(this.eat(","));this.need("}");x={k:"map",t,args}}
+  else{let n=this.name().v,qual=false;if(this.eat(".")){n+="."+this.name().v;qual=true}if(this.eat("(")){let args=[];if(!this.is(")"))do{if(args.length>=16)fail(t,"Argument limit exceeded.","MC1002");args.push(this.pratt(1))}while(this.eat(","));this.need(")");x={k:"call",t,v:n,args}}
+   else{if(qual)fail(t,"Module members must be called.","MC1002");x={k:"var",t,v:n}}}
+  while(this.eat("[")){let b=this.pratt(1);this.need("]");x={k:"index",t,a:x,b}}
+  while((Object.hasOwn(prec,this.t().k)?prec[this.t().k]:0)>=min){let op=this.take();x={k:"bin",t:op,v:op.k,a:x,b:this.pratt(prec[op.k]+1)}}
+  if(min===1&&this.eat("?")){let b=this.pratt(1);this.need(":");x={k:"cond",t,a:x,b,c:this.pratt(1)}}
+  return x;
+ })}
+}
+function validate(tree){
+ const exp=e=>{if(!e)return;if(e.k==="call"){let expected;
+  if(e.v.includes(".")){let mod=e.v.split(".")[0];if(!tree.imports.has(mod))fail(e.t,"Import '"+mod+"' first.","MC1101");
+   if(!Object.hasOwn(ARITIES,e.v))fail(e.t,"Unknown SDK function '"+e.v+"'.","MC1102");
+   if(mod==="net"||mod==="shell")fail(e.t,"Host network and shell are disabled in Web Safe Mode.","MCWEB01");
+   expected=ARITIES[e.v];
+  }else{let f=tree.fns.get(e.v);if(!f)fail(e.t,"Unknown function '"+e.v+"'.","MC1102");expected=f.params.length}
+  if(expected!==e.args.length)fail(e.t,"'"+e.v+"' expects "+expected+" argument(s).","MC1103");
+ }
+ if(e.a)exp(e.a);if(e.b)exp(e.b);if(e.c)exp(e.c);if(e.args)for(let a of e.args)exp(e.k==="map"?a[1]:a);
+ };
+ const st=s=>{if(!s)return;exp(s.e);exp(s.reason);st(s.init);st(s.step);for(let b of s.body??[])st(b);for(let b of s.alt??[])st(b)};
+ for(let s of tree.body)st(s);for(let f of tree.fns.values())for(let s of f.b)st(s);
+}
+class Scope{
+ constructor(parent=null){this.p=parent;this.v=new Map}
+ find(n){return this.v.has(n)?this:this.p?.find(n)}
+ get(t,n){const s=this.find(n);if(!s)fail(t,"Unknown variable '"+n+"'.");return s.v.get(n).value}
+ let(t,n,value,frozen=false){if(this.v.size>=128||this.v.has(n))fail(t,"Too many or duplicate local variables.");this.v.set(n,{value,frozen})}
+ set(t,n,value){const s=this.find(n);if(!s)fail(t,"Unknown variable '"+n+"'.");let p=s.v.get(n);if(p.frozen)fail(t,"Cannot assign to const '"+n+"'.");p.value=value}
+}
+function number(t,v){if(typeof v!=="number"||!Number.isFinite(v)||Math.abs(v)>Number.MAX_SAFE_INTEGER)fail(t,"Expected number within Web precision range.","MC2101");return v}
+function bool(t,v){if(typeof v!=="boolean")fail(t,"Expected boolean.");return v}
+function str(t,v){if(typeof v!=="string")fail(t,"Expected text.");return v}
+function kind(x){return x===null?"null":Array.isArray(x)?"list":x instanceof Map?"map":typeof x==="string"?"text":typeof x==="boolean"?"boolean":"number"}
+const show=x=>x===null?"null":Array.isArray(x)?"[list]":x instanceof Map?"[map]":String(x);
+const eq=(a,b)=>a===b;
+const jump=(type,value)=>({type,value});
+class VM {
+ constructor(tree){this.tree=tree;this.root=new Scope;this.steps=0;this.depth=0;this.calls=0;this.chars=0;this.alloc=0;this.output="";this.triangles=[];this.rgba=null;this.ui={title:null,width:540,height:340,elements:[]};this.game={spawn:null,goal:null,speed:4,bounds:15,walls:[]}}
+ tick(t){if(++this.steps>LIMIT.steps)fail(t,"Execution budget exceeded.","MC2201")}
+ text(t,x){this.chars+=x.length;if(x.length>LIMIT.text||this.chars>LIMIT.chars)fail(t,"String allocation budget exceeded.","MC2201");return x}
+ checked(t,x){let nodes=0,chars=0;const walk=(v,d)=>{this.tick(t);if(++nodes>1024||d>16)fail(t,"Collection size or nesting limit exceeded.");
+  if(typeof v==="string")chars+=v.length;else if(Array.isArray(v)){if(v.length>256)fail(t,"Collection item limit exceeded.");for(let a of v)walk(a,d+1)}
+  else if(v instanceof Map){if(v.size>256)fail(t,"Collection item limit exceeded.");for(let [k,a] of v){chars+=k.length;walk(a,d+1)}}else if(v!==null&&typeof v!=="boolean")number(t,v);
+  if(chars>LIMIT.text)fail(t,"Collection text budget exceeded.")
+ };walk(x,0);if((this.alloc+=nodes)>LIMIT.data)fail(t,"Collection allocation budget exceeded.","MC2201");return x}
+ exec(body,s){
+  for(let st of body){this.tick(st.t);let t=st.t;const e=()=>this.eval(st.e,s);let r;
+   switch(st.k){
+    case "let":case "const":s.let(t,st.n,e(),st.k==="const");break;
+    case "set":s.set(t,st.n,e());break;
+    case "expr":e();break;
+    case "raise":{let x=str(t,e());if(!x.trim()||x.length>512||/[\x00-\x1f\x7f]/.test(x))fail(t,"Invalid diagnostic text.");fail(t,x,"MC2103");break}
+    case "assert":if(!bool(t,e()))fail(t,st.reason?str(t,this.eval(st.reason,s)).slice(0,512):"Assertion failed.","MC2203");break;
+    case "try":
+     try{r=this.exec(st.body,new Scope(s))}catch(err){if(!(err instanceof MCError)||!["MC2101","MC2102","MC2103"].includes(err.code))throw err;let scope=new Scope(s);scope.let(t,st.n,this.text(t,"["+err.code+"] "+err.message),true);r=this.exec(st.alt,scope)}if(r)return r;break;
+    case "return":return jump("return",e());
+    case "break":case "continue":return jump(st.k);
+    case "if":{let body=bool(t,e())?st.body:st.alt;if(body&&(r=this.exec(body,new Scope(s))))return r;break}
+    case "do":do{this.tick(t);r=this.exec(st.body,new Scope(s));if(r?.type==="break")break;if(r?.type==="return")return r}while(bool(t,e()));break;
+    case "repeat":case "while":case "for":{let loop=new Scope(s);if(st.init)this.exec([st.init],loop);let left=st.k==="repeat"?number(t,this.eval(st.e,loop)):0;
+     if(st.k==="repeat"&&(!Number.isInteger(left)||left<0||left>LIMIT.steps))fail(t,"repeat needs a nonnegative whole count within the execution budget.");
+     while(st.k==="repeat"?left-->0:!st.e||bool(t,this.eval(st.e,loop))){this.tick(t);r=this.exec(st.body,new Scope(loop));if(r?.type==="break")break;if(r?.type==="return")return r;if(st.step)this.exec([st.step],loop)}break}
+    default:fail(t,"Unknown statement.");
+   }
+  }
+  return null;
+ }
+ eval(x,s){
+  this.tick(x.t);if(++this.depth>192)fail(x.t,"Evaluation nesting limit exceeded.","MC2202");
+  let t=x.t,a,b;const E=y=>this.eval(y,s);try{switch(x.k){
+   case "lit":return x.v;case "var":return s.get(t,x.v);
+   case "un":a=E(x.a);return x.v==="!"?!bool(t,a):x.v==="-"?number(t,-number(t,a)):number(t,a);
+   case "cond":return bool(t,E(x.a))?E(x.b):E(x.c);
+   case "list":return this.checked(t,x.args.map(E));
+   case "map":{let m=new Map;for(let [k,v] of x.args){if(k.length>256||m.has(k))fail(t,"Duplicate or oversized map literal key.");m.set(k,E(v))}return this.checked(t,m)}
+   case "index":return this.data(t,"collections.get",[E(x.a),E(x.b)]);
+   case "call":return this.call(t,x.v,x.args.map(E));
+   case "bin":{
+    a=E(x.a);if(x.v==="&&")return bool(t,a)&&bool(t,E(x.b));if(x.v==="||")return bool(t,a)||bool(t,E(x.b));b=E(x.b);
+    if(x.v==="=="||x.v==="!=")return x.v==="=="?eq(a,b):!eq(a,b);
+    if(x.v==="+"&&(typeof a==="string"||typeof b==="string"))return this.text(t,show(a)+show(b));
+    a=number(t,a);b=number(t,b);let o;
+    switch(x.v){case "+":o=a+b;break;case "-":o=a-b;break;case "*":o=a*b;break;case "/":if(!b)fail(t,"Division by zero.","MC2102");o=a/b;break;case "%":if(!b)fail(t,"Division by zero.","MC2102");o=a%b;break;case "<":return a<b;case "<=":return a<=b;case ">":return a>b;case ">=":return a>=b;default:fail(t,"Unknown operator.")}
+    return number(t,o)
+   }default:fail(t,"Unknown expression.");
+  }}finally{this.depth--}
+ }
+ data(t,name,a){
+  const idx=(v,len)=>{let n=number(t,v);if(!Number.isInteger(n)||n<0||n>=len)fail(t,"List index out of range.");return n};
+  const key=v=>{v=str(t,v);if(v.length>256)fail(t,"Map key too long.");return v};
+  const list=v=>{if(!Array.isArray(v))fail(t,"Expected a list.");return v};
+  const map=v=>{if(!(v instanceof Map))fail(t,"Expected a map.");return v};
+  const check=v=>this.checked(t,v);
+  const toPlain=(v,d=0)=>{if(d>16)fail(t,"JSON nesting limit exceeded.");if(v instanceof Map){let p=Object.create(null);for(let[k,x]of v)p[k]=toPlain(x,d+1);return p}return Array.isArray(v)?v.map(x=>toPlain(x,d+1)):v};
+  const decodeJson=source=>{
+    let p=0,nodes=0;
+    const ws=()=>{while(p<source.length&&/[ \t\r\n]/.test(source[p]))p++};
+    const need=c=>{ws();if(source[p++]!==c)fail(t,"Invalid JSON.")};
+    const text=()=>{ws();if(source[p++]!=='"')fail(t,"Invalid JSON.");let begin=p-1;while(p<source.length){let c=source[p++];if(c==='\\'){p++;continue}if(c==='"'){let v;try{v=JSON.parse(source.slice(begin,p))}catch{fail(t,"Invalid JSON.")};return v}}fail(t,"Invalid JSON.")};
+    const val=d=>{this.tick(t);if(++nodes>1024||d>16)fail(t,"JSON size or nesting limit exceeded.");ws();let c=source[p];if(c==='"')return text();
+      if(c==='{'){p++;ws();let m=new Map;if(source[p]==='}'){p++;return m}do{let k=key(text());if(m.has(k))fail(t,"Duplicate JSON key.");need(':');m.set(k,val(d+1));if(m.size>256)fail(t,"Collection item limit exceeded.");ws();if(source[p]!==',')break;p++}while(true);need('}');return m}
+      if(c==='['){p++;ws();let a=[];if(source[p]===']'){p++;return a}do{a.push(val(d+1));if(a.length>256)fail(t,"Collection item limit exceeded.");ws();if(source[p]!==',')break;p++}while(true);need(']');return a}
+      for(let [token,v] of [["true",true],["false",false],["null",null]])if(source.startsWith(token,p)){p+=token.length;return v}
+      let m=/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(p));if(!m)fail(t,"Invalid JSON.");p+=m[0].length;return number(t,Number(m[0]));
+    };
+    let value=val(0);ws();if(p!==source.length)fail(t,"Invalid JSON.");return value;
+  };
+
+  switch(name){
+   case "collections.list":return check([]);case "collections.map":return check(new Map);case "collections.kind":return kind(a[0]);case "collections.count":return Array.isArray(a[0])?a[0].length:map(a[0]).size;
+   case "collections.get":if(Array.isArray(a[0]))return a[0][idx(a[1],a[0].length)];{let m=map(a[0]),k=key(a[1]);if(!m.has(k))fail(t,"Map key not found.");return m.get(k)}
+   case "collections.set":if(Array.isArray(a[0])){let x=a[0].slice();x[idx(a[1],x.length)]=a[2];return check(x)}return check(new Map(map(a[0])).set(key(a[1]),a[2]));
+   case "collections.remove":if(Array.isArray(a[0])){let x=a[0].slice();x.splice(idx(a[1],x.length),1);return check(x)}{let m=new Map(map(a[0]));m.delete(key(a[1]));return check(m)}
+   case "collections.has":if(Array.isArray(a[0])){let n=a[1];return typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<a[0].length}return map(a[0]).has(key(a[1]));
+   case "collections.append":return check([...list(a[0]),a[1]]);
+   case "json.parse":{let x=str(t,a[0]);if(x.length>LIMIT.text)fail(t,"JSON text limit exceeded.");return check(decodeJson(x))}
+   case "json.stringify":return this.text(t,JSON.stringify(toPlain(check(a[0]))));
+   case "json.null_value":return null;case "json.is_null":return a[0]===null;
+   default:fail(t,"Unknown data operation.");
+  }
+ }
+ call(t,name,a){
+  if(!name.includes(".")){let f=this.tree.fns.get(name);if(++this.calls>32)fail(t,"Function recursion limit exceeded.","MC2202");let s=new Scope(this.root);for(let i=0;i<a.length;i++)s.let(t,f.params[i],a[i]);try{const r=this.exec(f.b,s);return r?r.value:false}finally{this.calls--}}
+  const [m]=name.split(".");if(m==="net"||m==="shell")fail(t,"Host network and shell are disabled in Web Safe Mode.","MCWEB01");
+  if(m==="collections"||m==="json")return this.data(t,name,a);
+  const N=i=>number(t,a[i]),S=i=>str(t,a[i]),B=i=>bool(t,a[i]),V=i=>[N(i),N(i+1),N(i+2)].map(n=>{if(Math.abs(n)>10000)fail(t,"Scene coordinate range exceeded.");return n});
+  const integer=(i,max,min=0)=>{let x=N(i);if(x<min||x>max||!Number.isInteger(x))fail(t,"Integer out of range.");return x};
+  const calc=v=>number(t,v);const safeMath=v=>{if(!Number.isFinite(v))fail(t,"Math domain error.","MC2103");return calc(v)};
+  const ratio=i=>{let n=N(i);if(n<0||n>1)fail(t,"Expected ratio 0..1.");return n};
+  const rgba=i=>integer(i,4294967295),channel=(v,shift)=>Math.floor(v/2**shift)%256,pack=(r,g,b,a)=>r*16777216+g*65536+b*256+a;
+  const gcd=(x,y)=>{if(!Number.isInteger(x)||!Number.isInteger(y))fail(t,"Expected integers.");x=Math.abs(x);y=Math.abs(y);while(y)[x,y]=[y,x%y];return x};
+  const reserve=n=>{if(this.triangles.length+n>LIMIT.triangles)fail(t,"Scene triangle limit exceeded.")};
+  const box=(c,size)=>{if(size.some(x=>x<=0))fail(t,"Box size must be positive.");reserve(12);const v=[];for(let z of [-1,1])for(let [x,y]of [[-1,-1],[1,-1],[1,1],[-1,1]])v.push([c[0]+x*size[0]/2,c[1]+y*size[1]/2,c[2]+z*size[2]/2]);let ids=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,0,4,7,0,7,3,1,2,6,1,6,5];for(let i=0;i<ids.length;i+=3)this.triangles.push({a:v[ids[i]],b:v[ids[i+1]],c:v[ids[i+2]],rgba:this.rgba});return true};
+  const uri=x=>{if(typeof x!=="string"||x.length>2048||!/^https:\/\//i.test(x)||/[\s\\\"\x00-\x1f]/.test(x)||/%(?:00|0a|0d)/i.test(x))return null;try{let u=new URL(x);return u.protocol==="https:"&&!u.username&&!u.password?u:null}catch{return null}};
+  const getUri=i=>{let u=uri(S(i));if(!u)fail(t,"Expected a credential-free absolute HTTPS URI.");return u};
+  const label=(i,max)=>{let v=S(i);if(!v.length||v.length>max||/[\x00-\x08\x0b-\x1f\x7f]/.test(v))fail(t,"Invalid label.");return v};
+  const add=(text,link=null,color=null)=>{if(this.ui.elements.length>=64)fail(t,"UI element limit exceeded.");this.ui.elements.push({text,link,color});return true};
+  const tri=(a,b,c)=>{reserve(1);const u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];if(n.reduce((s,x)=>s+x*x,0)<1e-10)fail(t,"Degenerate triangle.");this.triangles.push({a,b,c,rgba:this.rgba});return true};
+  switch(name){
+   case "io.print":{let s=show(a[0]);if(this.output.length+s.length+1>LIMIT.output)fail(t,"Output limit exceeded.","MC2201");this.output+=s+"\n";return true}
+   case "time.steps":return this.steps;
+   case "math.abs":return Math.abs(N(0));case "math.min":return Math.min(N(0),N(1));case "math.max":return Math.max(N(0),N(1));
+   case "math.round":{let n=N(0),f=Math.floor(n),d=n-f;return d===0.5?f%2===0?f:f+1:Math.round(n)}
+   case "math.floor":return Math.floor(N(0));case "math.ceil":return Math.ceil(N(0));case "math.sign":return Math.sign(N(0));case "math.trunc":return Math.trunc(N(0));
+   case "math.clamp":{let l=N(1),h=N(2);if(l>h)fail(t,"Lower bound exceeds upper bound.");return Math.max(l,Math.min(h,N(0)))}
+   case "math.sqrt":return safeMath(Math.sqrt(N(0)));case "math.pow":return safeMath(Math.pow(N(0),N(1)));case "math.sin":return safeMath(Math.sin(N(0)));case "math.cos":return safeMath(Math.cos(N(0)));case "math.tan":return safeMath(Math.tan(N(0)));case "math.atan2":return safeMath(Math.atan2(N(0),N(1)));case "math.log":return safeMath(Math.log(N(0)));case "math.exp":return safeMath(Math.exp(N(0)));case "math.pi":return Math.PI;case "math.e":return Math.E;case "math.lerp":return calc(N(0)+(N(1)-N(0))*N(2));
+   case "text.length":return show(a[0]).length;case "text.upper":return this.text(t,show(a[0]).toUpperCase());case "text.lower":return this.text(t,show(a[0]).toLowerCase());case "text.trim":return this.text(t,show(a[0]).trim());
+   case "text.contains":return show(a[0]).includes(show(a[1]));case "text.starts_with":return S(0).startsWith(S(1));case "text.ends_with":return S(0).endsWith(S(1));case "text.index_of":return S(0).indexOf(S(1));case "text.is_empty":return !S(0).length;
+   case "text.slice":{let s=S(0),i=integer(1,s.length),n=integer(2,s.length-i);return this.text(t,s.slice(i,i+n))}
+   case "text.replace":{let s=show(a[0]),find=show(a[1]),r=show(a[2]);if(!find.length)fail(t,"Empty replacement pattern.");let parts=s.split(find);this.steps+=parts.length;if(this.steps>LIMIT.steps)fail(t,"Execution budget exceeded.","MC2201");if(s.length+(r.length-find.length)*(parts.length-1)>LIMIT.text)fail(t,"String allocation budget exceeded.");return this.text(t,parts.join(r))}
+   case "text.to_number":{let x=S(0).trim().replace(/,/g,"");if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(x))fail(t,"Invalid decimal.");return calc(Number(x))}
+   case "logic.xor":return B(0)!==B(1);case "test.eq":if(!eq(a[0],a[1]))fail(t,"test.eq assertion failed.","MC2203");return true;case "test.ok":if(!B(0))fail(t,"test.ok assertion failed.","MC2203");return true;
+   case "uri.is_https":return !!uri(S(0));case "uri.host":return getUri(0).hostname;case "uri.path":return getUri(0).pathname;case "uri.normalize":return this.text(t,getUri(0).href);case "uri.escape":try{return this.text(t,encodeURIComponent(S(0)).replace(/[!'()*]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase()))}catch{fail(t,"Invalid URI text.")}
+   case "ui.title":this.ui.title=label(0,80);return true;case "ui.size":this.ui.width=integer(0,1100,320);this.ui.height=integer(1,800,200);this.ui.title??="MC1271 Script";return true;case "ui.text":return add(label(0,500));case "ui.text_color":return add(label(0,500),null,rgba(1));case "ui.link":return add(label(0,72),getUri(1).href);case "ui.clear":this.ui={title:null,width:540,height:340,elements:[]};return true;
+   case "scene.clear":this.triangles=[];this.rgba=null;return true;case "scene.count":return this.triangles.length;case "scene.color":this.rgba=rgba(0);return true;case "scene.color_reset":this.rgba=null;return true;case "scene.triangle":return tri(V(0),V(3),V(6));case "scene.box":return box(V(0),V(3));
+   case "scene.obj":{let src=S(0);if(src.length>262144)fail(t,"OBJ source limit exceeded.");let vs=[],count=0;for(let raw of src.split("\n")){this.tick(t);let line=raw.split("#")[0].trim();if(!line)continue;let f=line.split(/\s+/);if(f[0]==="v"){if(f.length!==4||vs.length>=4096)fail(t,"Invalid OBJ vertex.");let v=f.slice(1).map(Number);if(v.some(n=>!Number.isFinite(n)||Math.abs(n)>10000))fail(t,"Invalid OBJ coordinate.");vs.push(v)}else if(f[0]==="f"){if(f.length<4||f.length>65)fail(t,"Invalid OBJ face.");let v=f.slice(1).map(s=>{let q=s.split("/")[0];if(!/^-?\d+$/.test(q))fail(t,"Invalid OBJ vertex index.");let i=Number(q);if(!i)fail(t,"Invalid OBJ vertex index.");i=i<0?vs.length+i:i-1;if(!vs[i])fail(t,"OBJ vertex index out of range.");return vs[i]});for(let i=1;i<v.length-1;i++){tri(v[0],v[i],v[i+1]);count++}}else if(!["vn","vt","o","g","s","usemtl","mtllib"].includes(f[0]))fail(t,"Unsupported OBJ statement.")}return count}
+   case "game.spawn":this.game.spawn=V(0);return true;case "game.goal":this.game.goal=V(0);return true;case "game.speed":{let x=N(0);if(x<0.1||x>20)fail(t,"Game speed out of range.");this.game.speed=x;return true}case "game.bounds":{let x=N(0);if(x<1||x>1000)fail(t,"Game bounds out of range.");this.game.bounds=x;return true}case "game.wall":{let c=V(0),size=V(3);if(size.some(x=>x<=0)||this.game.walls.length>=100)fail(t,"Invalid wall or wall limit.");box(c,size);this.game.walls.push({c,size});return true}
+   case "color.rgb":return pack(integer(0,255),integer(1,255),integer(2,255),255);
+   case "color.rgba":return pack(integer(0,255),integer(1,255),integer(2,255),integer(3,255));
+   case "color.red":return channel(rgba(0),24);case "color.green":return channel(rgba(0),16);case "color.blue":return channel(rgba(0),8);case "color.alpha":return channel(rgba(0),0);
+   case "color.css":return "#"+rgba(0).toString(16).padStart(8,"0").toUpperCase();
+   case "color.luma":return channel(rgba(0),24)*.2126+channel(rgba(0),16)*.7152+channel(rgba(0),8)*.0722;
+   case "color.mix":{let x=rgba(0),y=rgba(1),r=ratio(2),c=[24,16,8,0].map(s=>Math.round(channel(x,s)+(channel(y,s)-channel(x,s))*r));return pack(...c)}
+   case "calc.degrees":return calc(N(0)*180/Math.PI);case "calc.radians":return calc(N(0)*Math.PI/180);case "calc.hypot":return safeMath(Math.hypot(N(0),N(1)));case "calc.distance3":return safeMath(Math.hypot(N(0)-N(3),N(1)-N(4),N(2)-N(5)));
+   case "calc.mod":if(!N(1))fail(t,"Division by zero.","MC2102");return (N(0)%N(1)+N(1))%N(1);case "calc.percent":return calc(N(0)*N(1)/100);case "calc.map":if(N(2)===N(1))fail(t,"Division by zero.","MC2102");return calc(N(3)+(N(0)-N(1))*(N(4)-N(3))/(N(2)-N(1)));
+   case "calc.factorial":{let n=integer(0,18),x=1;for(let i=2;i<=n;i++)x*=i;return calc(x)}
+   case "calc.gcd":return gcd(N(0),N(1));case "calc.lcm":return N(0)===0||N(1)===0?0:calc(Math.abs(N(0)/gcd(N(0),N(1))*N(1)));
+   case "calc.is_integer":return Number.isInteger(N(0));case "calc.in_range":return N(0)>=N(1)&&N(0)<=N(2);
+   default:fail(t,"SDK function not available in this web subset: "+name,"MCWEB01")
+  }
+ }
+ run(){this.exec(this.tree.body,this.root);return {output:this.output,steps:this.steps,triangles:this.triangles,window:this.ui.title||this.ui.elements.length?this.ui:null,game:this.game.spawn&&this.game.goal?this.game:null}}
+}
+function execute(source,action="run"){
+ try{const tree=new Parser(source).parse();if(action==="check")return {ok:true,output:"Syntax and references OK",steps:0,triangles:[],window:null,game:null};
+  if(action!=="run")fail(null,"Unknown action.","MCWEB01");const r=new VM(tree).run();return {ok:true,...r};
+ }catch(e){if(e instanceof MCError)return{ok:false,error:e.format(),line:e.line,column:e.column,code:e.code};return{ok:false,error:"Internal interpreter error (bounded execution stopped).",line:1,column:1,code:"MCWEB99"}}
+}
+const api={execute,version:"0.8.0-web-preview.1",limits:LIMIT};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+else if(typeof WorkerGlobalScope!=="undefined"&&root instanceof WorkerGlobalScope){root.onmessage=event=>{let d=event.data;if(!d||typeof d!=="object"||typeof d.source!=="string")return;root.postMessage(execute(d.source,d.action))}}
+else root.MC1271Engine=api;
+})(globalThis);
+</script><script id="examplesData" type="application/json">[{"id":"sum","cn":"基础：计算 1–100","en":"Basics: sum 1–100","source":"mc1271\nimport io;\nlet sum = 0;\nfor (let i = 1; i \u003c= 100; i++) {\n    sum += i;\n}\nio.print(\"Sum: \" + sum);\n"},{"id":"tutorial","cn":"循环：分数计算","en":"Loops: score counter","source":"mc1271\nimport io;\nimport test;\n\nconst rounds = 5;\nlet score = 0;\n\nfor (let i = 1; i \u003c= rounds; i += 1) {\n    if (i == 3) { continue; }\n    score += i * 2;\n}\n\ntest.eq(score, 24);\nio.print(\"Score: \" + score);\n"},{"id":"repeat","cn":"分支与重复","en":"Branch & repeat","source":"mc1271\nimport io;\n\nlet count = 0;\nrepeat (8) {\n    count += 1;\n    if (count == 5) { break; }\n}\n\nif (count \u003c 5) {\n    io.print(\"not ready\");\n} else if (count == 5) {\n    io.print(\"ready\");\n} else {\n    io.print(\"over\");\n}\n"},{"id":"data","cn":"JSON 与集合","en":"JSON & collections","source":"mc1271\nimport io;\nimport json;\nimport collections;\n\nlet tasks = collections.list();\ntasks = collections.append(tasks, \"Build\");\ntasks = collections.append(tasks, \"Test\");\nlet project = collections.map();\nproject = collections.set(project, \"name\", \"MC1271\");\nproject = collections.set(project, \"tasks\", tasks);\nlet document = json.stringify(project);\nio.print(document);\nlet restored = json.parse(document);\nio.print(collections.get(restored, \"name\"));\nio.print(collections.count(collections.get(restored, \"tasks\")));\n"},{"id":"scene","cn":"三维模型","en":"3D model","source":"mc1271\nimport scene;\nimport io;\nimport test;\n\nscene.box(0, 0, 0, 3, 0.3, 3);\nscene.box(0, 0.65, 0, 1.4, 1, 1.4);\nscene.box(-1, 1.05, -0.7, 0.3, 1.8, 0.3);\nscene.box(1, 1.05, -0.7, 0.3, 1.8, 0.3);\nscene.triangle(-1.6, 2, 0, 1.6, 2, 0, 0, 3, 0);\ntest.eq(scene.count(), 49);\nio.print(scene.count());\n"},{"id":"ui","cn":"用户界面","en":"UI preview","source":"mc1271\nimport io;\nimport ui;\nimport uri;\nimport test;\n\nconst home = \"https://github.com/mc1271-studio/MC1271-Language\";\ntest.ok(uri.is_https(home));\nui.title(\"MC1271 Workshop\");\nui.size(560, 340);\nui.text(\"The script describes this window. Studio draws it.\");\nui.text(\"Host: \" + uri.host(home));\nui.link(\"Open project on GitHub\", home);\nio.print(\"Window is ready\");\n"},{"id":"color","cn":"0.8 颜色和数学 SDK","en":"0.8 color & math SDK","source":"mc1271\nimport io;\nimport calc;\nimport color;\nimport scene;\nimport ui;\nimport test;\nimport json;\nlet x=0;\nfor(let i=0;i\u003c3;i++){x++;}\nx--;\ntest.eq(x,2);\ntest.eq(+5,5);\nfn done(){return;}\ntest.ok(json.is_null(done()));\ntest.eq(calc.gcd(84,36),12);\ntest.eq(calc.factorial(6),720);\ntest.eq(calc.distance3(0,0,0,0,3,4),5);\ntest.eq(color.css(color.rgb(255,20,10)),\"#FF140AFF\");\ntest.eq(color.red(color.mix(color.rgb(0,0,0),color.rgb(255,0,0),0.5)),128);\nscene.color(color.rgb(255,20,10));\nscene.box(0,0,0,2,2,2);\nscene.color_reset();\nui.title(\"Color example\");\nui.text_color(\"Red text\",color.rgb(255,20,10));\nio.print(\"Extended SDK passed\");\n"},{"id":"game","cn":"彩色 3D 游戏","en":"Colored 3D game","source":"mc1271\nimport io;\nimport color;\nimport game;\nimport scene;\ngame.bounds(15);\ngame.speed(4);\ngame.spawn(0,0,0);\ngame.goal(-6,0,4);\nscene.color(color.rgb(30,80,100));\nscene.box(0,-0.15,0,30,0.3,30);\nscene.color(color.rgb(250,30,20));\ngame.wall(3,1,2,2,2,5);\nscene.color(color.rgb(20,220,80));\ngame.wall(-3,1,4,3,2,2);\nscene.color(color.rgb(220,90,230));\ngame.wall(1,1,7,4,2,1);\nscene.color_reset();\nscene.box(-6,0.1,4,2,0.2,2);\nio.print(\"Reach the green goal. Explore the colored walls with WASD.\");\n"}]</script><script>"use strict";
+(()=> {
+ const $=id=>document.getElementById(id),code=$("code"),out=$("console"),metrics=$("metrics"),status=$("status"),canvas=$("canvas"),ctx=canvas.getContext("2d");
+ const data=JSON.parse($("examplesData").textContent);
+ const engine=$("engine").textContent;
+ let language="cn",worker=null,timer=null,blobUrl=null,runGeneration=0,result=null,view="console",dirty=false;
+ const messages={
+  ready:["就绪。点击运行或按 Ctrl/⌘ + Enter。","Ready. Click Run or Ctrl/⌘ + Enter."],
+  working:["运行中…","Running…"],checking:["检查中…","Checking…"],done:["执行完成","Completed"],checked:["语法检查通过","Syntax check passed"],error:["程序错误","Program error"],stopped:["已停止执行","Stopped"],timeout:["运行超过看门狗限制，已停止。","Watchdog deadline exceeded. Worker terminated."],invalid:["无法加载源码：文件过大或不是 UTF-8 文件。","Cannot load source: file too large or not UTF-8."],linkLoaded:["已从分享链接导入源码，尚未运行。","Source loaded from share link; not executed."],linkError:["分享链接无效，未修改代码。","Invalid share link; code not changed."],tooLong:["源码超过 6 KiB，使用导出功能。","Source exceeds 6 KiB. Export a file instead."],copyOk:["已复制链接。","Link copied."],copyFail:["无法自动复制，请手动选择链接。","Copy unavailable. Select the link manually."],loadPrompt:["覆盖当前编辑器内容？未导出的编辑内容会被替换。","Replace current editor contents? Unsaved edits will be replaced."],visualEmpty:["运行包含 scene 的示例查看 3D 画面。","Run a scene script to view 3D output."],visualHint:["拖动旋转视角，滚轮缩放。","Drag to orbit, wheel to zoom."],gameHint:["WASD / 方向键 · 到达目标 · R 重置","WASD / arrows · Reach the goal · R resets"],gameWon:["已到达目标！","GOAL REACHED!"],hostLink:["此链接将打开外部网站。继续？","This link opens an external website. Continue?"],noWorker:["浏览器无法启动 Web Worker；没有回退到主线程。","Worker could not start; no main-thread fallback."],noUi:["运行含 ui 模块的程序查看界面。","Run a script using the ui module to view its interface."]};
+ const T=k=>(messages[k]??[k,k])[language==="cn"?0:1];
+ const setStatus=s=>{status.textContent=T(s)};
+ const setOutput=(s,error=false)=>{out.textContent=s;out.classList.toggle("error",error)};
+ const refreshPosition=()=>{let cur=code.selectionStart,pre=code.value.slice(0,cur),last=pre.lastIndexOf("\n");$("position").textContent="Ln "+(pre.split("\n").length)+", Col "+(cur-last);$("size").textContent=code.value.length+" / 49152"};
+ const refreshLines=()=>{let n=code.value.split("\n").length;$("gutter").textContent=Array.from({length:n},(_,i)=>i+1).join("\n");$("gutter").scrollTop=code.scrollTop;refreshPosition()};
+ const setCode=(source,mark=false)=>{if(source.length>49152){setStatus("invalid");return false}code.value=source;dirty=mark;refreshLines();setStatus("ready");return true};
+ function rebuildExamples(){let selection=$("examples").value;while($("examples").options.length>1)$("examples").remove(1);for(let ex of data){let opt=document.createElement("option");opt.value=ex.id;opt.textContent=language==="cn"?ex.cn:ex.en;$("examples").append(opt)}$("examples").value=selection}
+ function updateLang(){document.documentElement.lang=language==="cn"?"zh-Hans":"en";for(let el of document.querySelectorAll("[data-cn][data-en]"))el.textContent=el.dataset[language];rebuildExamples();if(!worker)setStatus("ready");if(!result)setOutput(T("ready"));renderVisual();if(result)renderUi(result.window)}
+ $("lang").addEventListener("click",()=>{language=language==="cn"?"en":"cn";updateLang()});
+ code.addEventListener("input",()=>{dirty=true;refreshLines()});code.addEventListener("scroll",()=>{$("gutter").scrollTop=code.scrollTop});
+ for(let event of ["click","keyup","select"])code.addEventListener(event,refreshPosition);
+ code.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();let a=code.selectionStart,b=code.selectionEnd;code.setRangeText("    ",a,b,"end");dirty=true;refreshLines()}else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();start("run")}});
+ function tab(name){
+  view=name;for(let [n,button,panel] of [["console","tabConsole","consolePanel"],["visual","tabVisual","visualPanel"],["ui","tabUI","uiPanel"]]){$(button).setAttribute("aria-selected",String(n===name));$(panel).hidden=n!==name}
+  if(name==="visual")renderVisual();
+ }
+ for(let [n,b] of [["console","tabConsole"],["visual","tabVisual"],["ui","tabUI"]])$(b).addEventListener("click",()=>tab(n));
+ $("loadExample").addEventListener("click",()=>{let ex=data.find(x=>x.id===$("examples").value);if(!ex)return;if(dirty&&!confirm(T("loadPrompt")))return;stop(false);setCode(ex.source);clearResult();setOutput(T("ready"));tab("console")});
+ $("run").onclick=()=>start("run");$("check").onclick=()=>start("check");$("stop").onclick=()=>stop(true);
+ function controls(active){$("run").disabled=active;$("check").disabled=active;$("stop").disabled=!active}
+ function release(){
+  if(worker){worker.terminate();worker=null}if(timer){clearTimeout(timer);timer=null}if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}controls(false);
+ }
+ function stop(announce){runGeneration++;release();if(announce){setStatus("stopped");setOutput(T("stopped"));metrics.textContent="Worker terminated"}}
+ function clearResult(){result=null;geometry=[];game=null;player=null;keys.clear();$("gameControls").hidden=true;renderUi(null);renderVisual()}
+ function start(action){
+  if(worker)return;clearResult();setStatus(action==="run"?"working":"checking");setOutput(T(action==="run"?"working":"checking"));tab("console");controls(true);
+  const source=code.value,gen=++runGeneration,startTime=performance.now();
+  try{blobUrl=URL.createObjectURL(new Blob([engine],{type:"text/javascript"}));worker=new Worker(blobUrl)}catch(err){release();setStatus("error");setOutput(T("noWorker"),true);return}
+  worker.onmessage=e=>{
+   if(gen!==runGeneration)return;const r=e.data;release();
+   if(!r||typeof r.ok!=="boolean"){setStatus("error");setOutput("Invalid worker result.",true);return}
+   if(!r.ok){setStatus("error");setOutput(String(r.error||"Execution error"),true);metrics.textContent="MC1271 Web · "+(r.code??"error");highlightError(r.line,r.column);return}
+   setStatus(action==="run"?"done":"checked");setOutput(r.output||"(no output)");
+   metrics.textContent=(r.steps||0).toLocaleString()+" steps · "+Math.round(performance.now()-startTime)+" ms · Safe Mode";
+   if(action==="run"){result=r;loadVisual(r);renderUi(r.window);if(r.triangles?.length||r.game)tab("visual");else if(r.window)tab("ui")}
+  };
+  worker.onerror=()=>{if(gen!==runGeneration)return;release();setStatus("error");setOutput(T("noWorker"),true)};
+  timer=setTimeout(()=>{if(gen!==runGeneration)return;stop(false);setStatus("error");setOutput(T("timeout"),true);metrics.textContent="Watchdog: 2000 ms"},2000);
+  worker.postMessage({source,action});
+ }
+ function highlightError(line,column){if(!Number.isInteger(line)||line<1)return;let rows=code.value.split("\n"),index=0;for(let i=0;i<Math.min(rows.length,line-1);i++)index+=rows[i].length+1;index=Math.min(code.value.length,index+Math.max(0,(column||1)-1));code.setSelectionRange(index,Math.min(index+1,code.value.length));code.scrollTop=Math.max(0,(line-4)*23);refreshPosition()}
+ $("import").onclick=()=>$("file").click();
+ $("file").addEventListener("change",async()=>{let f=$("file").files[0];$("file").value="";if(!f)return;if(f.size>196608){setStatus("invalid");return}try{const s=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer());if(s.length>49152)throw Error("limit");if(dirty&&!confirm(T("loadPrompt")))return;stop(false);setCode(s,true);clearResult();setOutput(T("ready"));tab("console")}catch{setStatus("invalid")}});
+ $("export").onclick=()=>{let url=URL.createObjectURL(new Blob([code.value],{type:"text/plain;charset=utf-8"}));let a=document.createElement("a");a.href=url;a.download="main.mc1271";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false};
+ function b64(bytes){let s="";for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+ function unb64(s){if(s.length>8192||!/^[A-Za-z0-9_-]+$/.test(s))throw Error("invalid");let b=atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"="));return new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(b,c=>c.charCodeAt(0)))}
+ $("share").onclick=()=>{const bytes=new TextEncoder().encode(code.value);if(bytes.length>6144){setStatus("tooLong");return}let url=new URL(location.href);url.search="";url.hash="code="+b64(bytes);$("shareUrl").value=url.href;$("shareStatus").textContent="";$("shareDialog").showModal()};
+ $("closeShare").onclick=()=>$("shareDialog").close();
+ $("copyLink").onclick=async()=>{let url=$("shareUrl");try{await navigator.clipboard.writeText(url.value);$("shareStatus").textContent=T("copyOk")}catch{url.focus();url.select();$("shareStatus").textContent=T("copyFail")}};
+ function checkFragment(){const hash=location.hash;if(!hash)return false;if(!hash.startsWith("#code="))return false;try{const s=unb64(hash.slice(6));if(new TextEncoder().encode(s).length>6144||s.length>49152)throw Error("limit");setCode(s,true);setOutput(T("linkLoaded"));setStatus("ready");return true}catch{setOutput(T("linkError"),true);return false}}
+ function renderUi(spec){
+  const box=$("uiPreview");box.replaceChildren();if(!spec){let p=document.createElement("p");p.textContent=T("noUi");box.append(p);return}
+  let h=document.createElement("h2");h.textContent=spec.title||"MC1271 Script";box.append(h);
+  for(let item of spec.elements??[]){if(item.link){let a=document.createElement("button");a.textContent=item.text;a.type="button";a.title=item.link;a.onclick=()=>{let u;try{u=new URL(item.link)}catch{return}if(u.protocol!=="https:"||u.username||u.password)return;if(confirm(T("hostLink")+"\n"+u.href))window.open(u.href,"_blank","noopener,noreferrer")};box.append(a,document.createElement("br"))}
+   else{let p=document.createElement("p");p.textContent=item.text;if(Number.isInteger(item.color))p.style.color=toCss(item.color);box.append(p)}}
+ }
+ const toCss=n=>"#"+(Math.floor(n/256)>>>0).toString(16).padStart(6,"0");
+ let geometry=[],game=null,player=null,won=false,keys=new Set(),yaw=.72,tilt=.58,zoom=1,drag=null,raf=0,last=0;
+ function loadVisual(r){geometry=Array.isArray(r.triangles)?r.triangles.slice(0,4096):[];game=r.game??null;player=game?game.spawn.slice():null;won=false;keys.clear();yaw=.72;tilt=.58;zoom=1;$("gameControls").hidden=!game;renderVisual();}
+ function resetGame(){if(game){player=game.spawn.slice();won=false;keys.clear();renderVisual()}}
+ $("resetGame").onclick=resetGame;
+ const allowedKey=k=>({ArrowUp:"w",ArrowDown:"s",ArrowLeft:"a",ArrowRight:"d"})[k]??k.toLowerCase();
+ canvas.addEventListener("keydown",e=>{if(!game)return;let k=allowedKey(e.key);if(["w","a","s","d"].includes(k)){e.preventDefault();keys.add(k);animate()}else if(k==="r"){e.preventDefault();resetGame()}});
+ canvas.addEventListener("keyup",e=>{keys.delete(allowedKey(e.key))});canvas.addEventListener("blur",()=>keys.clear());window.addEventListener("blur",()=>keys.clear());
+ for(let btn of $("gameControls").querySelectorAll("[data-key]")){const k=btn.dataset.key;btn.addEventListener("pointerdown",e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);keys.add(k);animate()});for(let ev of ["pointerup","pointercancel","lostpointercapture"])btn.addEventListener(ev,()=>keys.delete(k));btn.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();keys.add(k);animate()}});btn.addEventListener("keyup",()=>keys.delete(k))}
+ canvas.addEventListener("pointerdown",e=>{canvas.focus();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]});
+ canvas.addEventListener("pointermove",e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;tilt=Math.max(-1.4,Math.min(1.4,tilt+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];renderVisual()});
+ for(let ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>drag=null);
+ canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(3,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));renderVisual()},{passive:false});
+ function animate(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+ function frame(now){raf=0;if(!game||!player||won||!keys.size||view!=="visual")return;let dt=Math.min(.06,(now-last)/1000);last=now;
+  let dx=(keys.has("d")?1:0)-(keys.has("a")?1:0),dz=(keys.has("w")?1:0)-(keys.has("s")?1:0);
+  let len=Math.hypot(dx,dz)||1,step=game.speed*dt/len;dx*=step;dz*=step;
+  const blocked=(x,z)=>game.walls.some(w=>Math.abs(x-w.c[0])<w.size[0]/2+.28&&Math.abs(z-w.c[2])<w.size[2]/2+.28);
+  let nx=Math.max(-game.bounds,Math.min(game.bounds,player[0]+dx));if(!blocked(nx,player[2]))player[0]=nx;
+  let nz=Math.max(-game.bounds,Math.min(game.bounds,player[2]+dz));if(!blocked(player[0],nz))player[2]=nz;
+  if(Math.hypot(player[0]-game.goal[0],player[2]-game.goal[2])<.6)won=true;
+  renderVisual();if(keys.size&&!won)raf=requestAnimationFrame(frame);
+ }
+ function cube(c,size,color){let v=[];for(let z of [-1,1])for(let[x,y]of[[-1,-1],[1,-1],[1,1],[-1,1]])v.push([c[0]+x*size[0]/2,c[1]+y*size[1]/2,c[2]+z*size[2]/2]);let ids=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,0,4,7,0,7,3,1,2,6,1,6,5],a=[];for(let i=0;i<ids.length;i+=3)a.push({a:v[ids[i]],b:v[ids[i+1]],c:v[ids[i+2]],rgba:color});return a}
+ function renderVisual(){
+  if(!ctx)return;let w=canvas.width,h=canvas.height;ctx.fillStyle="#071427";ctx.fillRect(0,0,w,h);
+  let mesh=geometry.slice();if(game&&player){mesh.push(...cube([player[0],player[1]+.45,player[2]],[.55,.9,.55],0xffdb40ff));mesh.push(...cube([game.goal[0],game.goal[1]+.4,game.goal[2]],[.65,.8,.65],0x57e650ff))}
+  if(!mesh.length){ctx.fillStyle="#8ea5bd";ctx.font="16px system-ui";ctx.textAlign="center";ctx.fillText(T("visualEmpty"),w/2,h/2);$("visualHint").textContent=T("visualEmpty");return}
+  let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let t of mesh)for(let p of [t.a,t.b,t.c])for(let i=0;i<3;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i])}
+  let center=min.map((n,i)=>(n+max[i])/2),span=Math.max(1,Math.hypot(...max.map((n,i)=>n-min[i])));if(game){center=[(game.spawn[0]+game.goal[0])/2,0.5,(game.spawn[2]+game.goal[2])/2];span=Math.min(span,Math.max(10,Math.min(24,game.bounds*1.35)));}let scale=Math.min(w,h)*.86*zoom/span;
+  function rot(p){let [x,y,z]=p.map((v,i)=>v-center[i]),c=Math.cos(yaw),s=Math.sin(yaw),x1=x*c+z*s,z1=z*c-x*s,ct=Math.cos(tilt),st=Math.sin(tilt);return[x1,y*ct-z1*st,y*st+z1*ct]}
+  const project=p=>{let k=span*2.5/(span*2.5-p[2]);return [w/2+p[0]*scale*k,h/2-p[1]*scale*k]};
+  let faces=mesh.map(t=>({a:rot(t.a),b:rot(t.b),c:rot(t.c),rgba:t.rgba??0x32cde7ff,ground:game&&Math.max(t.a[1],t.b[1],t.c[1])<=.15})).sort((a,b)=>a.ground!==b.ground?(a.ground?-1:1):a.a[2]+a.b[2]+a.c[2]-b.a[2]-b.b[2]-b.c[2]);
+  for(let t of faces){let a=t.a,b=t.b,c=t.c,u=b.map((n,i)=>n-a[i]),v=c.map((n,i)=>n-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n);if(l<1e-7)continue;let light=.28+.72*Math.abs((n[0]*-.4+n[1]*.6+n[2])/(l*Math.hypot(.4,.6,1)));let p=[project(a),project(b),project(c)];let color=[24,16,8].map(s=>Math.round((Math.floor(t.rgba/2**s)%256)*light));ctx.fillStyle="rgb("+color.join(",")+")";ctx.beginPath();ctx.moveTo(...p[0]);ctx.lineTo(...p[1]);ctx.lineTo(...p[2]);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(160,220,240,.15)";ctx.lineWidth=.65;ctx.stroke()}
+  ctx.fillStyle="#d3edff";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(geometry.length.toLocaleString()+" triangles",12,23);
+  if(game&&player){ctx.fillStyle=won?"#76ffbe":"#fff";ctx.fillText(won?T("gameWon"):Math.hypot(player[0]-game.goal[0],player[2]-game.goal[2]).toFixed(2)+" m",12,45)}
+  $("visualHint").textContent=game?(won?T("gameWon"):T("gameHint")):T("visualHint");
+ }
+ rebuildExamples();setCode(data[0].source);if(!checkFragment())setOutput(T("ready"));renderVisual();controls(false);
+ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#code="))return;if(dirty&&!confirm(T("loadPrompt")))return;stop(false);clearResult();checkFragment();tab("console")});
+})();</script></body></html>

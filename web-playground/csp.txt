@@ -1,0 +1,1 @@
+default-src 'none'; script-src 'sha256-zVBx8YXx9Y1wnUixZjmBlkw5NNIDT0JfvfcmutvHWig='; worker-src blob:; style-src 'sha256-wrInqV9Oyg1a7JfX8PyrxdRKBB/VWpCfpI95t9NlqKE='; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';

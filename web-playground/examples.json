@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sum",
+    "cn": "基础：计算 1–100",
+    "en": "Basics: sum 1–100",
+    "source": "mc1271\nimport io;\nlet sum = 0;\nfor (let i = 1; i <= 100; i++) {\n    sum += i;\n}\nio.print(\"Sum: \" + sum);\n"
+  },
+  {
+    "id": "tutorial",
+    "cn": "循环：分数计算",
+    "en": "Loops: score counter",
+    "source": "mc1271\nimport io;\nimport test;\n\nconst rounds = 5;\nlet score = 0;\n\nfor (let i = 1; i <= rounds; i += 1) {\n    if (i == 3) { continue; }\n    score += i * 2;\n}\n\ntest.eq(score, 24);\nio.print(\"Score: \" + score);\n"
+  },
+  {
+    "id": "repeat",
+    "cn": "分支与重复",
+    "en": "Branch & repeat",
+    "source": "mc1271\nimport io;\n\nlet count = 0;\nrepeat (8) {\n    count += 1;\n    if (count == 5) { break; }\n}\n\nif (count < 5) {\n    io.print(\"not ready\");\n} else if (count == 5) {\n    io.print(\"ready\");\n} else {\n    io.print(\"over\");\n}\n"
+  },
+  {
+    "id": "data",
+    "cn": "JSON 与集合",
+    "en": "JSON & collections",
+    "source": "mc1271\nimport io;\nimport json;\nimport collections;\n\nlet tasks = collections.list();\ntasks = collections.append(tasks, \"Build\");\ntasks = collections.append(tasks, \"Test\");\nlet project = collections.map();\nproject = collections.set(project, \"name\", \"MC1271\");\nproject = collections.set(project, \"tasks\", tasks);\nlet document = json.stringify(project);\nio.print(document);\nlet restored = json.parse(document);\nio.print(collections.get(restored, \"name\"));\nio.print(collections.count(collections.get(restored, \"tasks\")));\n"
+  },
+  {
+    "id": "scene",
+    "cn": "三维模型",
+    "en": "3D model",
+    "source": "mc1271\nimport scene;\nimport io;\nimport test;\n\nscene.box(0, 0, 0, 3, 0.3, 3);\nscene.box(0, 0.65, 0, 1.4, 1, 1.4);\nscene.box(-1, 1.05, -0.7, 0.3, 1.8, 0.3);\nscene.box(1, 1.05, -0.7, 0.3, 1.8, 0.3);\nscene.triangle(-1.6, 2, 0, 1.6, 2, 0, 0, 3, 0);\ntest.eq(scene.count(), 49);\nio.print(scene.count());\n"
+  },
+  {
+    "id": "ui",
+    "cn": "用户界面",
+    "en": "UI preview",
+    "source": "mc1271\nimport io;\nimport ui;\nimport uri;\nimport test;\n\nconst home = \"https://github.com/mc1271-studio/MC1271-Language\";\ntest.ok(uri.is_https(home));\nui.title(\"MC1271 Workshop\");\nui.size(560, 340);\nui.text(\"The script describes this window. Studio draws it.\");\nui.text(\"Host: \" + uri.host(home));\nui.link(\"Open project on GitHub\", home);\nio.print(\"Window is ready\");\n"
+  },
+  {
+    "id": "color",
+    "cn": "0.8 颜色和数学 SDK",
+    "en": "0.8 color & math SDK",
+    "source": "mc1271\nimport io;\nimport calc;\nimport color;\nimport scene;\nimport ui;\nimport test;\nimport json;\nlet x=0;\nfor(let i=0;i<3;i++){x++;}\nx--;\ntest.eq(x,2);\ntest.eq(+5,5);\nfn done(){return;}\ntest.ok(json.is_null(done()));\ntest.eq(calc.gcd(84,36),12);\ntest.eq(calc.factorial(6),720);\ntest.eq(calc.distance3(0,0,0,0,3,4),5);\ntest.eq(color.css(color.rgb(255,20,10)),\"#FF140AFF\");\ntest.eq(color.red(color.mix(color.rgb(0,0,0),color.rgb(255,0,0),0.5)),128);\nscene.color(color.rgb(255,20,10));\nscene.box(0,0,0,2,2,2);\nscene.color_reset();\nui.title(\"Color example\");\nui.text_color(\"Red text\",color.rgb(255,20,10));\nio.print(\"Extended SDK passed\");\n"
+  },
+  {
+    "id": "game",
+    "cn": "彩色 3D 游戏",
+    "en": "Colored 3D game",
+    "source": "mc1271\nimport io;\nimport color;\nimport game;\nimport scene;\ngame.bounds(15);\ngame.speed(4);\ngame.spawn(0,0,0);\ngame.goal(-6,0,4);\nscene.color(color.rgb(30,80,100));\nscene.box(0,-0.15,0,30,0.3,30);\nscene.color(color.rgb(250,30,20));\ngame.wall(3,1,2,2,2,5);\nscene.color(color.rgb(20,220,80));\ngame.wall(-3,1,4,3,2,2);\nscene.color(color.rgb(220,90,230));\ngame.wall(1,1,7,4,2,1);\nscene.color_reset();\nscene.box(-6,0.1,4,2,0.2,2);\nio.print(\"Reach the green goal. Explore the colored walls with WASD.\");\n"
+  }
+]
